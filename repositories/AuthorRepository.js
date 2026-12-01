@@ -1,7 +1,8 @@
 class AuthorRepository {
-  constructor(AuthorModel, ArticleModel) {
+  constructor(AuthorModel, ArticleModel, TagModel) {
     this.Author = AuthorModel;
     this.Article = ArticleModel;
+    this.Tag = TagModel;
   }
 
   findAll = async () => {
@@ -15,6 +16,13 @@ class AuthorRepository {
           model: this.Article,
           as: 'articles',
           attributes: ['id', 'name'],
+          include: [
+            {
+              model: this.Tag,
+              as: 'tags',
+              attributes: ['id', 'name'],
+            },
+          ],
         },
       ],
     });

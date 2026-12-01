@@ -34,6 +34,7 @@ class Application {
     const articleRepository = new ArticleRepository(
       this.database.Article,
       this.database.Author,
+      this.database.Tag,
     );
     const articleService = new ArticleService(articleRepository);
     const articleController = new ArticleController(articleService);
@@ -42,6 +43,7 @@ class Application {
     const authorRepository = new AuthorRepository(
       this.database.Author,
       this.database.Article,
+      this.database.Tag,
     );
     const authorService = new AuthorService(authorRepository);
     const authorController = new AuthorController(authorService);
