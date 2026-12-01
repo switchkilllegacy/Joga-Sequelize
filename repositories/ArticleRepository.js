@@ -24,6 +24,30 @@ class ArticleRepository {
       ],
     });
   };
+
+  create = async (articleData) => {
+    return await this.Article.create(articleData);
+  };
+
+  findByPk = async (id) => {
+    return await this.Article.findByPk(id);
+  };
+
+  updateByPk = async (id, articleData) => {
+    const article = await this.Article.findByPk(id);
+
+    if (!article) {
+      return null;
+    }
+
+    return await article.update(articleData);
+  };
+
+  deleteByPk = async (id) => {
+    return await this.Article.destroy({
+      where: { id },
+    });
+  };
 }
 
 module.exports = ArticleRepository;

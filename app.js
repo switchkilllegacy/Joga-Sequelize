@@ -3,7 +3,9 @@ const express = require('express');
 const ArticleRepository = require('./repositories/ArticleRepository');
 const ArticleService = require('./services/ArticleService');
 const ArticleController = require('./controllers/ArticleController');
+const ArticleAdminController = require('./controllers/admin/ArticleAdminController');
 const ArticleRouter = require('./routes/ArticleRouter');
+const ArticleAdminRouter = require('./routes/ArticleAdminRouter');
 const AuthorRepository = require('./repositories/AuthorRepository');
 const AuthorService = require('./services/AuthorService');
 const AuthorController = require('./controllers/AuthorController');
@@ -39,6 +41,8 @@ class Application {
     const articleService = new ArticleService(articleRepository);
     const articleController = new ArticleController(articleService);
     const articleRouter = new ArticleRouter(articleController);
+    const articleAdminController = new ArticleAdminController(articleService);
+    const articleAdminRouter = new ArticleAdminRouter(articleAdminController);
 
     const authorRepository = new AuthorRepository(
       this.database.Author,
@@ -50,6 +54,7 @@ class Application {
     const authorRouter = new AuthorRouter(authorController);
 
     this.app.use('/', articleRouter.getRouter());
+    this.app.use('/', articleAdminRouter.getRouter());
     this.app.use('/', authorRouter.getRouter());
     this.app.use(this.errorHandler.handleError);
   }
